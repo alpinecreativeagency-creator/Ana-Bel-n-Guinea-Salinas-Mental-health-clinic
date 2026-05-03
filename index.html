@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Cabinet de psychothérapie à Coppet. Spécialisée en gestion du stress, burnout, thérapie de couple et troubles anxieux. Reconnue ASCA/RME.">
+  <meta name="keywords" content="psychothérapie, Coppet, burnout, stress, anxiété, thérapie de couple, ASCA, RME, Terre Sainte">
+  <meta name="theme-color" content="#1e3a5f">
+  <title>Ana Belén Guinea Salinas | Psychothérapeute à Coppet</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: {
+              DEFAULT: '#1e3a5f',
+              light: '#2d4a6f',
+              dark: '#152a45'
+            },
+            accent: '#3d7a9e',
+            neutral: {
+              warm: '#f8f6f3',
+              cool: '#f0f4f8',
+              muted: '#6b7c8f'
+            }
+          },
+          fontFamily: {
+            serif: ['Cormorant Garamond', 'Georgia', 'serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    @keyframes spin-slow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .animate-spin-slow {
+      animation: spin-slow 20s linear infinite;
+    }
+    .lang-fr { display: block; }
+    .lang-en { display: none; }
+    html[lang="en"] .lang-fr { display: none; }
+    html[lang="en"] .lang-en { display: block; }
+    html[lang="en"] .lang-fr-inline { display: none; }
+    html[lang="en"] .lang-en-inline { display: inline; }
+    html[lang="fr"] .lang-fr-inline { display: inline; }
+    html[lang="fr"] .lang-en-inline { display: none; }
+  </style>
+</head>
+<body class="bg-neutral-cool text-primary font-sans antialiased">
+
+  <!-- Header -->
+  <header class="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-sm border-b border-primary/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 lg:h-20">
+        <!-- Logo -->
+        <a href="#" class="flex flex-col">
+          <span class="font-serif text-lg lg:text-xl font-semibold text-primary">Ana Belén Guinea Salinas</span>
+          <span class="text-xs lg:text-sm text-neutral-muted lang-fr">Psychothérapeute FSP</span>
+          <span class="text-xs lg:text-sm text-neutral-muted lang-en">FSP Psychotherapist</span>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden lg:flex items-center gap-8">
+          <a href="#about" class="text-sm font-medium text-primary/80 hover:text-primary transition-colors lang-fr">À propos</a>
+          <a href="#about" class="text-sm font-medium text-primary/80 hover:text-primary transition-colors lang-en">About</a>
+          <a href="#specialties" class="text-sm font-medium text-primary/80 hover:text-primary transition-colors lang-fr">Spécialités</a>
+          <a href="#specialties" class="text-sm font-medium text-primary/80 hover:text-primary transition-colors lang-en">Specialties</a>
+          <a href="#booking" class="text-sm font-medium text-primary/80 hover:text-primary transition-colors lang-fr">Rendez-vous</a>
+          <a href="#booking" class="text-sm font-medium text-primary/80 hover:text-primary transition-colors lang-en">Appointment</a>
+          <a href="#contact" class="text-sm font-medium text-primary/80 hover:text-primary transition-colors">Contact</a>
+        </nav>
+
+        <!-- Actions -->
+        <div class="flex items-center gap-3">
+          <!-- Language Toggle -->
+          <button onclick="toggleLanguage()" class="flex items-center gap-2 px-3 py-2 text-sm font-medium text-primary/80 hover:text-primary hover:bg-primary/5 rounded-lg transition-colors" title="Change language">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10"></circle>
+              <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+            </svg>
+            <span id="lang-label">EN</span>
+          </button>
+
+          <!-- Book Appointment Button -->
+          <a href="#booking" class="hidden sm:inline-flex items-center gap-2 px-4 py-2.5 bg-primary text-white text-sm font-medium rounded-lg hover:bg-primary-light transition-colors shadow-sm">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+              <line x1="16" y1="2" x2="16" y2="6"></line>
+              <line x1="8" y1="2" x2="8" y2="6"></line>
+              <line x1="3" y1="10" x2="21" y2="10"></line>
+            </svg>
+            <span class="lang-fr-inline">Prendre Rendez-vous</span>
+            <span class="lang-en-inline">Book Appointment</span>
+          </a>
+
+          <!-- Mobile Menu Button -->
+          <button onclick="toggleMobileMenu()" class="lg:hidden p-2 text-primary hover:bg-primary/5 rounded-lg transition-colors">
+            <svg id="menu-icon" xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+            <svg id="close-icon" class="hidden w-6 h-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Menu -->
+      <div id="mobile-menu" class="hidden lg:hidden pb-4 border-t border-primary/10 mt-2">
+        <nav class="flex flex-col gap-1 pt-4">
+          <a href="#about" onclick="closeMobileMenu()" class="px-4 py-3 text-sm font-medium text-primary/80 hover:text-primary hover:bg-primary/5 rounded-lg transition-colors lang-fr">À propos</a>
+          <a href="#about" onclick="closeMobileMenu()" class="px-4 py-3 text-sm font-medium text-primary/80 hover:text-primary hover:bg-primary/5 rounded-lg transition-colors lang-en">About</a>
+          <a href="#specialties" onclick="closeMobileMenu()" class="px-4 py-3 text-sm font-medium text-primary/80 hover:text-primary hover:bg-primary/5 rounded-lg transition-colors lang-fr">Spécialités</a>
+          <a href="#specialties" onclick="closeMobileMenu()" class="px-4 py-3 text-sm font-medium text-primary/80 hover:text-primary hover:bg-primary/5 rounded-lg transition-colors lang-en">Specialties</a>
+          <a href="#booking" onclick="closeMobileMenu()" class="px-4 py-3 text-sm font-medium text-primary/80 hover:text-primary hover:bg-primary/5 rounded-lg transition-colors lang-fr">Rendez-vous</a>
+          <a href="#booking" onclick="closeMobileMenu()" class="px-4 py-3 text-sm font-medium text-primary/80 hover:text-primary hover:bg-primary/5 rounded-lg transition-colors lang-en">Appointment</a>
+          <a href="#contact" onclick="closeMobileMenu()" class="px-4 py-3 text-sm font-medium text-primary/80 hover:text-primary hover:bg-primary/5 rounded-lg transition-colors">Contact</a>
+          <a href="#booking" onclick="closeMobileMenu()" class="mx-4 mt-2 inline-flex items-center justify-center gap-2 px-4 py-3 bg-primary text-white text-sm font-medium rounded-lg hover:bg-primary-light transition-colors">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+              <line x1="16" y1="2" x2="16" y2="6"></line>
+              <line x1="8" y1="2" x2="8" y2="6"></line>
+              <line x1="3" y1="10" x2="21" y2="10"></line>
+            </svg>
+            <span class="lang-fr-inline">Prendre Rendez-vous</span>
+            <span class="lang-en-inline">Book Appointment</span>
+          </a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="relative min-h-screen flex items-center pt-20 lg:pt-0 overflow-hidden">
+    <!-- Background Pattern -->
+    <div class="absolute inset-0 bg-gradient-to-br from-neutral-cool via-white to-neutral-warm"></div>
+    <div class="absolute top-20 right-0 w-1/2 h-full bg-gradient-to-l from-primary/5 to-transparent"></div>
+    
+    <!-- Decorative Elements -->
+    <div class="absolute top-32 left-10 w-64 h-64 bg-accent/10 rounded-full blur-3xl"></div>
+    <div class="absolute bottom-20 right-20 w-96 h-96 bg-primary/5 rounded-full blur-3xl"></div>
+
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24">
+      <div class="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+        <!-- Content -->
+        <div class="space-y-8">
+          <!-- Credentials Badge -->
+          <div class="inline-flex items-center gap-2 px-4 py-2 bg-white rounded-full shadow-sm border border-primary/10">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+              <polyline points="22 4 12 14.01 9 11.01"></polyline>
+            </svg>
+            <span class="text-sm font-medium text-primary lang-fr">Reconnue ASCA & RME</span>
+            <span class="text-sm font-medium text-primary lang-en">ASCA & RME Recognized</span>
+          </div>
+
+          <div class="space-y-4">
+            <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-semibold text-primary leading-tight text-balance">
+              <span class="lang-fr">Un espace d&apos;écoute<br>et de transformation</span>
+              <span class="lang-en">A space for listening<br>and transformation</span>
+            </h1>
+            <p class="text-lg sm:text-xl text-neutral-muted max-w-lg leading-relaxed lang-fr">
+              Je vous accompagne dans votre cheminement personnel avec bienveillance et professionnalisme, au coeur de la région Terre Sainte.
+            </p>
+            <p class="text-lg sm:text-xl text-neutral-muted max-w-lg leading-relaxed lang-en">
+              I accompany you on your personal journey with kindness and professionalism, in the heart of the Terre Sainte region.
+            </p>
+          </div>
+
+          <!-- CTA Buttons -->
+          <div class="flex flex-col sm:flex-row gap-4">
+            <a href="#booking" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-primary text-white font-medium rounded-lg hover:bg-primary-light transition-colors shadow-lg shadow-primary/20">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                <line x1="16" y1="2" x2="16" y2="6"></line>
+                <line x1="8" y1="2" x2="8" y2="6"></line>
+                <line x1="3" y1="10" x2="21" y2="10"></line>
+              </svg>
+              <span class="lang-fr-inline">Prendre Rendez-vous</span>
+              <span class="lang-en-inline">Book Appointment</span>
+            </a>
+            <a href="#about" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-white text-primary font-medium rounded-lg hover:bg-neutral-warm transition-colors border border-primary/20">
+              <span class="lang-fr-inline">En savoir plus</span>
+              <span class="lang-en-inline">Learn more</span>
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </a>
+          </div>
+
+          <!-- Quick Info -->
+          <div class="flex flex-wrap gap-6 pt-4 border-t border-primary/10">
+            <div class="flex items-center gap-2 text-sm text-neutral-muted">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                <circle cx="12" cy="10" r="3"></circle>
+              </svg>
+              <span>Coppet, Terre Sainte</span>
+            </div>
+            <div class="flex items-center gap-2 text-sm text-neutral-muted">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10"></circle>
+                <polyline points="12 6 12 12 16 14"></polyline>
+              </svg>
+              <span class="lang-fr-inline">Séances de 50 min</span>
+              <span class="lang-en-inline">50 min sessions</span>
+            </div>
+            <div class="flex items-center gap-2 text-sm text-neutral-muted">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                <line x1="2" y1="10" x2="22" y2="10"></line>
+              </svg>
+              <span class="lang-fr-inline">Remboursement assurance</span>
+              <span class="lang-en-inline">Insurance reimbursement</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Visual Element -->
+        <div class="relative hidden lg:block">
+          <div class="relative w-full aspect-square max-w-md mx-auto">
+            <!-- Decorative circles -->
+            <div class="absolute inset-0 flex items-center justify-center">
+              <div class="w-full h-full rounded-full border-2 border-primary/10 animate-spin-slow"></div>
+            </div>
+            <div class="absolute inset-8 flex items-center justify-center">
+              <div class="w-full h-full rounded-full border border-accent/20"></div>
+            </div>
+            <div class="absolute inset-16 flex items-center justify-center">
+              <div class="w-full h-full rounded-full bg-gradient-to-br from-primary/10 to-accent/10"></div>
+            </div>
+            
+            <!-- Center content -->
+            <div class="absolute inset-0 flex items-center justify-center">
+              <div class="text-center space-y-4 p-8">
+                <div class="w-20 h-20 mx-auto rounded-full bg-primary/10 flex items-center justify-center">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="w-10 h-10 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                    <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                  </svg>
+                </div>
+                <p class="font-serif text-xl text-primary lang-fr">Bienveillance<br>& Écoute</p>
+                <p class="font-serif text-xl text-primary lang-en">Kindness<br>& Listening</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scroll Indicator -->
+    <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-neutral-muted">
+      <span class="text-xs uppercase tracking-wider lang-fr">Découvrir</span>
+      <span class="text-xs uppercase tracking-wider lang-en">Discover</span>
+      <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 animate-bounce" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+        <polyline points="6 9 12 15 18 9"></polyline>
+      </svg>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about" class="py-20 lg:py-32 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+        <!-- Image Placeholder -->
+        <div class="relative">
+          <div class="aspect-[4/5] rounded-2xl bg-gradient-to-br from-neutral-cool to-neutral-warm overflow-hidden">
+            <div class="absolute inset-0 flex items-center justify-center">
+              <div class="text-center space-y-4 p-8">
+                <div class="w-24 h-24 mx-auto rounded-full bg-primary/10 flex items-center justify-center">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="w-12 h-12 text-primary/60" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="12" cy="7" r="4"></circle>
+                  </svg>
+                </div>
+                <p class="text-sm text-neutral-muted lang-fr">Photo professionnelle</p>
+                <p class="text-sm text-neutral-muted lang-en">Professional photo</p>
+              </div>
+            </div>
+          </div>
+          <!-- Decorative element -->
+          <div class="absolute -bottom-6 -right-6 w-32 h-32 bg-accent/10 rounded-2xl -z-10"></div>
+        </div>
+
+        <!-- Content -->
+        <div class="space-y-8">
+          <div class="space-y-4">
+            <span class="text-sm font-medium text-accent uppercase tracking-wider lang-fr">À propos</span>
+            <span class="text-sm font-medium text-accent uppercase tracking-wider lang-en">About</span>
+            <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-semibold text-primary leading-tight lang-fr">
+              Une approche centrée sur vous
+            </h2>
+            <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-semibold text-primary leading-tight lang-en">
+              An approach centered on you
+            </h2>
+          </div>
+
+          <div class="space-y-4 text-neutral-muted leading-relaxed">
+            <p class="lang-fr">
+              Psychothérapeute diplômée et membre de la Fédération Suisse des Psychologues (FSP), je vous accueille dans mon cabinet à Coppet pour vous accompagner dans les moments difficiles de votre vie.
+            </p>
+            <p class="lang-en">
+              As a certified psychotherapist and member of the Swiss Federation of Psychologists (FSP), I welcome you to my practice in Coppet to support you through life&apos;s difficult moments.
+            </p>
+            <p class="lang-fr">
+              Mon approche intégrative combine différentes méthodes thérapeutiques adaptées à vos besoins spécifiques, dans un cadre bienveillant et confidentiel.
+            </p>
+            <p class="lang-en">
+              My integrative approach combines different therapeutic methods tailored to your specific needs, in a caring and confidential setting.
+            </p>
+          </div>
+
+          <!-- Credentials -->
+          <div class="grid sm:grid-cols-2 gap-4 pt-4">
+            <div class="flex items-start gap-4 p-4 bg-neutral-cool rounded-xl">
+              <div class="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center flex-shrink-0">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                  <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                </svg>
+              </div>
+              <div>
+                <h3 class="font-semibold text-primary lang-fr">Reconnue ASCA</h3>
+                <h3 class="font-semibold text-primary lang-en">ASCA Recognized</h3>
+                <p class="text-sm text-neutral-muted lang-fr">Assurance complémentaire</p>
+                <p class="text-sm text-neutral-muted lang-en">Supplementary insurance</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-4 p-4 bg-neutral-cool rounded-xl">
+              <div class="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center flex-shrink-0">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                  <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                </svg>
+              </div>
+              <div>
+                <h3 class="font-semibold text-primary lang-fr">Reconnue RME</h3>
+                <h3 class="font-semibold text-primary lang-en">RME Recognized</h3>
+                <p class="text-sm text-neutral-muted lang-fr">Registre de médecine empirique</p>
+                <p class="text-sm text-neutral-muted lang-en">Empirical medicine registry</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Specialties Section -->
+  <section id="specialties" class="py-20 lg:py-32 bg-neutral-cool">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Header -->
+      <div class="text-center max-w-3xl mx-auto mb-16">
+        <span class="text-sm font-medium text-accent uppercase tracking-wider lang-fr">Domaines d&apos;expertise</span>
+        <span class="text-sm font-medium text-accent uppercase tracking-wider lang-en">Areas of expertise</span>
+        <h2 class="mt-4 font-serif text-3xl sm:text-4xl lg:text-5xl font-semibold text-primary leading-tight lang-fr">
+          Mes spécialités
+        </h2>
+        <h2 class="mt-4 font-serif text-3xl sm:text-4xl lg:text-5xl font-semibold text-primary leading-tight lang-en">
+          My specialties
+        </h2>
+        <p class="mt-4 text-neutral-muted lang-fr">
+          Je propose un accompagnement personnalisé pour différentes problématiques, en adaptant mon approche à chaque situation.
+        </p>
+        <p class="mt-4 text-neutral-muted lang-en">
+          I offer personalized support for various issues, adapting my approach to each situation.
+        </p>
+      </div>
+
+      <!-- Specialties Grid -->
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- Stress Management -->
+        <div class="group bg-white rounded-2xl p-6 shadow-sm hover:shadow-md transition-all duration-300 border border-primary/5">
+          <div class="w-14 h-14 rounded-xl bg-primary/10 flex items-center justify-center mb-6 group-hover:bg-primary/20 transition-colors">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-7 h-7 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+              <circle cx="12" cy="12" r="10"></circle>
+              <path d="M8 14s1.5 2 4 2 4-2 4-2"></path>
+              <line x1="9" y1="9" x2="9.01" y2="9"></line>
+              <line x1="15" y1="9" x2="15.01" y2="9"></line>
+            </svg>
+          </div>
+          <h3 class="font-serif text-xl font-semibold text-primary mb-2 lang-fr">Gestion du stress</h3>
+          <h3 class="font-serif text-xl font-semibold text-primary mb-2 lang-en">Stress Management</h3>
+          <p class="text-sm text-neutral-muted leading-relaxed lang-fr">
+            Techniques et stratégies pour mieux gérer le stress quotidien et retrouver un équilibre de vie.
+          </p>
+          <p class="text-sm text-neutral-muted leading-relaxed lang-en">
+            Techniques and strategies to better manage daily stress and find a balanced life.
+          </p>
+        </div>
+
+        <!-- Burnout -->
+        <div class="group bg-white rounded-2xl p-6 shadow-sm hover:shadow-md transition-all duration-300 border border-primary/5">
+          <div class="w-14 h-14 rounded-xl bg-primary/10 flex items-center justify-center mb-6 group-hover:bg-primary/20 transition-colors">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-7 h-7 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+              <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+              <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+              <line x1="12" y1="2" x2="12" y2="5" stroke-dasharray="2,2"></line>
+            </svg>
+          </div>
+          <h3 class="font-serif text-xl font-semibold text-primary mb-2">Burnout</h3>
+          <p class="text-sm text-neutral-muted leading-relaxed lang-fr">
+            Accompagnement dans la prévention et la récupération de l&apos;épuisement professionnel.
+          </p>
+          <p class="text-sm text-neutral-muted leading-relaxed lang-en">
+            Support in preventing and recovering from professional exhaustion.
+          </p>
+        </div>
+
+        <!-- Marriage & Family -->
+        <div class="group bg-white rounded-2xl p-6 shadow-sm hover:shadow-md transition-all duration-300 border border-primary/5">
+          <div class="w-14 h-14 rounded-xl bg-primary/10 flex items-center justify-center mb-6 group-hover:bg-primary/20 transition-colors">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-7 h-7 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+              <circle cx="9" cy="7" r="4"></circle>
+              <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+              <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+            </svg>
+          </div>
+          <h3 class="font-serif text-xl font-semibold text-primary mb-2 lang-fr">Couple & Famille</h3>
+          <h3 class="font-serif text-xl font-semibold text-primary mb-2 lang-en">Marriage & Family</h3>
+          <p class="text-sm text-neutral-muted leading-relaxed lang-fr">
+            Thérapie relationnelle pour améliorer la communication et résoudre les conflits.
+          </p>
+          <p class="text-sm text-neutral-muted leading-relaxed lang-en">
+            Relational therapy to improve communication and resolve conflicts.
+          </p>
+        </div>
+
+        <!-- Anxiety -->
+        <div class="group bg-white rounded-2xl p-6 shadow-sm hover:shadow-md transition-all duration-300 border border-primary/5">
+          <div class="w-14 h-14 rounded-xl bg-primary/10 flex items-center justify-center mb-6 group-hover:bg-primary/20 transition-colors">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-7 h-7 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+              <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+            </svg>
+          </div>
+          <h3 class="font-serif text-xl font-semibold text-primary mb-2 lang-fr">Troubles anxieux</h3>
+          <h3 class="font-serif text-xl font-semibold text-primary mb-2 lang-en">Anxiety Disorders</h3>
+          <p class="text-sm text-neutral-muted leading-relaxed lang-fr">
+            Traitement des angoisses, phobies, crises de panique et anxiété généralisée.
+          </p>
+          <p class="text-sm text-neutral-muted leading-relaxed lang-en">
+            Treatment of anxieties, phobias, panic attacks, and generalized anxiety.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Booking Section -->
+  <section id="booking" class="py-20 lg:py-32 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-2 gap-12 lg:gap-20 items-start">
+        <!-- Content -->
+        <div class="space-y-8">
+          <div class="space-y-4">
+            <span class="text-sm font-medium text-accent uppercase tracking-wider lang-fr">Consultation</span>
+            <span class="text-sm font-medium text-accent uppercase tracking-wider lang-en">Consultation</span>
+            <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-semibold text-primary leading-tight lang-fr">
+              Prendre rendez-vous
+            </h2>
+            <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-semibold text-primary leading-tight lang-en">
+              Book an appointment
+            </h2>
+            <p class="text-neutral-muted leading-relaxed lang-fr">
+              Réservez votre consultation en ligne via OneDoc. Le premier rendez-vous permet de faire connaissance et d&apos;évaluer ensemble vos besoins.
+            </p>
+            <p class="text-neutral-muted leading-relaxed lang-en">
+              Book your consultation online via OneDoc. The first appointment allows us to get to know each other and assess your needs together.
+            </p>
+          </div>
+
+          <!-- Info Cards -->
+          <div class="space-y-4">
+            <div class="flex items-center gap-4 p-4 bg-neutral-cool rounded-xl">
+              <div class="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center flex-shrink-0">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <polyline points="12 6 12 12 16 14"></polyline>
+                </svg>
+              </div>
+              <div>
+                <h3 class="font-semibold text-primary lang-fr">Durée de la séance</h3>
+                <h3 class="font-semibold text-primary lang-en">Session duration</h3>
+                <p class="text-sm text-neutral-muted lang-fr">50 minutes par consultation</p>
+                <p class="text-sm text-neutral-muted lang-en">50 minutes per consultation</p>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-4 p-4 bg-neutral-cool rounded-xl">
+              <div class="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center flex-shrink-0">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                  <line x1="2" y1="10" x2="22" y2="10"></line>
+                </svg>
+              </div>
+              <div>
+                <h3 class="font-semibold text-primary lang-fr">Remboursement assurance</h3>
+                <h3 class="font-semibold text-primary lang-en">Insurance reimbursement</h3>
+                <p class="text-sm text-neutral-muted lang-fr">Prise en charge par les assurances complémentaires (ASCA/RME)</p>
+                <p class="text-sm text-neutral-muted lang-en">Covered by supplementary insurance (ASCA/RME)</p>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-4 p-4 bg-neutral-cool rounded-xl">
+              <div class="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center flex-shrink-0">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                  <circle cx="12" cy="10" r="3"></circle>
+                </svg>
+              </div>
+              <div>
+                <h3 class="font-semibold text-primary lang-fr">Lieu de consultation</h3>
+                <h3 class="font-semibold text-primary lang-en">Consultation location</h3>
+                <p class="text-sm text-neutral-muted">Chemin des Voirons 10, 1296 Coppet</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- OneDoc Widget Placeholder -->
+        <div class="bg-neutral-cool rounded-2xl p-8 border border-primary/10">
+          <div class="flex items-center gap-3 mb-6">
+            <div class="w-10 h-10 rounded-lg bg-[#00a3e0] flex items-center justify-center">
+              <span class="text-white font-bold text-sm">OD</span>
+            </div>
+            <div>
+              <span class="font-semibold text-primary">OneDoc</span>
+              <p class="text-xs text-neutral-muted lang-fr">Réservation en ligne sécurisée</p>
+              <p class="text-xs text-neutral-muted lang-en">Secure online booking</p>
+            </div>
+          </div>
+
+          <!-- Widget Area -->
+          <div class="bg-white rounded-xl p-6 mb-6 min-h-[300px] flex flex-col items-center justify-center border border-primary/5">
+            <div class="text-center space-y-4">
+              <div class="w-16 h-16 mx-auto rounded-full bg-primary/10 flex items-center justify-center">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                  <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                  <line x1="16" y1="2" x2="16" y2="6"></line>
+                  <line x1="8" y1="2" x2="8" y2="6"></line>
+                  <line x1="3" y1="10" x2="21" y2="10"></line>
+                  <path d="M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01M16 18h.01"></path>
+                </svg>
+              </div>
+              <p class="text-sm text-neutral-muted lang-fr">Widget OneDoc<br>Intégration à venir</p>
+              <p class="text-sm text-neutral-muted lang-en">OneDoc Widget<br>Integration coming soon</p>
+            </div>
+          </div>
+
+          <!-- Direct Link Button -->
+          <a href="https://www.onedoc.ch" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2 w-full px-6 py-4 bg-primary text-white font-medium rounded-xl hover:bg-primary-light transition-colors shadow-lg shadow-primary/20">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+              <line x1="16" y1="2" x2="16" y2="6"></line>
+              <line x1="8" y1="2" x2="8" y2="6"></line>
+              <line x1="3" y1="10" x2="21" y2="10"></line>
+            </svg>
+            <span class="lang-fr-inline">Réserver sur OneDoc</span>
+            <span class="lang-en-inline">Book on OneDoc</span>
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+              <polyline points="15 3 21 3 21 9"></polyline>
+              <line x1="10" y1="14" x2="21" y2="3"></line>
+            </svg>
+          </a>
+
+          <!-- Trust Indicators -->
+          <div class="mt-6 pt-6 border-t border-primary/10">
+            <div class="flex items-center justify-center gap-6 text-xs text-neutral-muted">
+              <div class="flex items-center gap-1">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                </svg>
+                <span class="lang-fr-inline">Données sécurisées</span>
+                <span class="lang-en-inline">Secure data</span>
+              </div>
+              <div class="flex items-center gap-1">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                  <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                </svg>
+                <span>ASCA / RME</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Data Protection Section -->
+  <section class="py-20 lg:py-32 bg-primary text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+        <!-- Content -->
+        <div class="space-y-8">
+          <div class="space-y-4">
+            <div class="inline-flex items-center gap-2 px-3 py-1 bg-white/10 rounded-full">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+              </svg>
+              <span class="text-sm font-medium">nFADP</span>
+            </div>
+            <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-semibold leading-tight lang-fr">
+              Protection de vos données
+            </h2>
+            <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-semibold leading-tight lang-en">
+              Protecting your data
+            </h2>
+            <p class="text-white/80 leading-relaxed max-w-lg lang-fr">
+              Votre vie privée est une priorité absolue. Je suis en conformité avec la nouvelle Loi fédérale sur la protection des données (nLPD/nFADP), garantissant la sécurité et la confidentialité de vos informations personnelles.
+            </p>
+            <p class="text-white/80 leading-relaxed max-w-lg lang-en">
+              Your privacy is an absolute priority. I comply with the new Federal Act on Data Protection (nFADP), ensuring the security and confidentiality of your personal information.
+            </p>
+          </div>
+
+          <!-- Features -->
+          <div class="space-y-4">
+            <div class="flex items-start gap-4">
+              <div class="w-10 h-10 rounded-lg bg-white/10 flex items-center justify-center flex-shrink-0">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                  <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                </svg>
+              </div>
+              <div>
+                <h3 class="font-semibold lang-fr">Confidentialité garantie</h3>
+                <h3 class="font-semibold lang-en">Guaranteed confidentiality</h3>
+                <p class="text-sm text-white/70 lang-fr">Vos données personnelles et médicales sont strictement protégées</p>
+                <p class="text-sm text-white/70 lang-en">Your personal and medical data is strictly protected</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-4">
+              <div class="w-10 h-10 rounded-lg bg-white/10 flex items-center justify-center flex-shrink-0">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                  <polyline points="14 2 14 8 20 8"></polyline>
+                  <line x1="16" y1="13" x2="8" y2="13"></line>
+                  <line x1="16" y1="17" x2="8" y2="17"></line>
+                  <polyline points="10 9 9 9 8 9"></polyline>
+                </svg>
+              </div>
+              <div>
+                <h3 class="font-semibold lang-fr">Consentement éclairé</h3>
+                <h3 class="font-semibold lang-en">Informed consent</h3>
+                <p class="text-sm text-white/70 lang-fr">Transparence totale sur l&apos;utilisation de vos informations</p>
+                <p class="text-sm text-white/70 lang-en">Complete transparency on the use of your information</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-4">
+              <div class="w-10 h-10 rounded-lg bg-white/10 flex items-center justify-center flex-shrink-0">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <polyline points="12 6 12 12 16 14"></polyline>
+                </svg>
+              </div>
+              <div>
+                <h3 class="font-semibold lang-fr">Droit à l&apos;oubli</h3>
+                <h3 class="font-semibold lang-en">Right to be forgotten</h3>
+                <p class="text-sm text-white/70 lang-fr">Possibilité de demander la suppression de vos données</p>
+                <p class="text-sm text-white/70 lang-en">Ability to request deletion of your data</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Visual -->
+        <div class="relative hidden lg:block">
+          <div class="relative w-full aspect-square max-w-md mx-auto">
+            <div class="absolute inset-0 flex items-center justify-center">
+              <div class="w-full h-full rounded-full border border-white/10 animate-spin-slow"></div>
+            </div>
+            <div class="absolute inset-8 flex items-center justify-center">
+              <div class="w-full h-full rounded-full border border-white/20"></div>
+            </div>
+            <div class="absolute inset-16 flex items-center justify-center">
+              <div class="w-full h-full rounded-full bg-white/5"></div>
+            </div>
+            <div class="absolute inset-0 flex items-center justify-center">
+              <div class="w-24 h-24 rounded-full bg-accent/20 flex items-center justify-center">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-12 h-12 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer id="contact" class="bg-primary-dark text-white py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-8">
+        <!-- Brand -->
+        <div class="lg:col-span-1 space-y-4">
+          <div>
+            <span class="font-serif text-xl font-semibold">Ana Belén Guinea Salinas</span>
+            <p class="text-sm text-white/60 lang-fr">Psychothérapeute FSP</p>
+            <p class="text-sm text-white/60 lang-en">FSP Psychotherapist</p>
+          </div>
+          <p class="text-sm text-white/70 leading-relaxed lang-fr">
+            Accompagnement psychothérapeutique dans la région Terre Sainte.
+          </p>
+          <p class="text-sm text-white/70 leading-relaxed lang-en">
+            Psychotherapeutic support in the Terre Sainte region.
+          </p>
+          <div class="flex items-center gap-4 pt-2">
+            <div class="px-3 py-1 bg-white/10 rounded text-xs font-medium">ASCA</div>
+            <div class="px-3 py-1 bg-white/10 rounded text-xs font-medium">RME</div>
+            <div class="px-3 py-1 bg-white/10 rounded text-xs font-medium">FSP</div>
+          </div>
+        </div>
+
+        <!-- Contact -->
+        <div class="space-y-4">
+          <h3 class="font-semibold text-white">Contact</h3>
+          <div class="space-y-3">
+            <div class="flex items-start gap-3">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-accent flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                <circle cx="12" cy="10" r="3"></circle>
+              </svg>
+              <div>
+                <p class="text-sm text-white/80">Chemin des Voirons 10</p>
+                <p class="text-sm text-white/80">1296 Coppet, Suisse</p>
+              </div>
+            </div>
+            <a href="mailto:contact@example.ch" class="flex items-center gap-3 text-sm text-white/80 hover:text-white transition-colors">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                <polyline points="22,6 12,13 2,6"></polyline>
+              </svg>
+              contact@example.ch
+            </a>
+            <a href="tel:+41000000000" class="flex items-center gap-3 text-sm text-white/80 hover:text-white transition-colors">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+              </svg>
+              +41 00 000 00 00
+            </a>
+          </div>
+        </div>
+
+        <!-- Hours -->
+        <div class="space-y-4">
+          <h3 class="font-semibold text-white lang-fr">Horaires</h3>
+          <h3 class="font-semibold text-white lang-en">Hours</h3>
+          <div class="space-y-2 text-sm text-white/80">
+            <div class="flex justify-between">
+              <span class="lang-fr-inline">Lundi - Vendredi</span>
+              <span class="lang-en-inline">Monday - Friday</span>
+              <span>09:00 - 19:00</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="lang-fr-inline">Samedi</span>
+              <span class="lang-en-inline">Saturday</span>
+              <span class="lang-fr-inline">Sur rendez-vous</span>
+              <span class="lang-en-inline">By appointment</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="lang-fr-inline">Dimanche</span>
+              <span class="lang-en-inline">Sunday</span>
+              <span class="lang-fr-inline">Fermé</span>
+              <span class="lang-en-inline">Closed</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="space-y-4">
+          <h3 class="font-semibold text-white lang-fr">Liens rapides</h3>
+          <h3 class="font-semibold text-white lang-en">Quick links</h3>
+          <nav class="space-y-2">
+            <a href="#about" class="block text-sm text-white/80 hover:text-white transition-colors lang-fr">À propos</a>
+            <a href="#about" class="block text-sm text-white/80 hover:text-white transition-colors lang-en">About</a>
+            <a href="#specialties" class="block text-sm text-white/80 hover:text-white transition-colors lang-fr">Spécialités</a>
+            <a href="#specialties" class="block text-sm text-white/80 hover:text-white transition-colors lang-en">Specialties</a>
+            <a href="#booking" class="block text-sm text-white/80 hover:text-white transition-colors lang-fr">Rendez-vous</a>
+            <a href="#booking" class="block text-sm text-white/80 hover:text-white transition-colors lang-en">Appointment</a>
+            <a href="https://www.onedoc.ch" target="_blank" rel="noopener noreferrer" class="block text-sm text-white/80 hover:text-white transition-colors">OneDoc</a>
+          </nav>
+        </div>
+      </div>
+
+      <!-- Bottom -->
+      <div class="mt-12 pt-8 border-t border-white/10">
+        <div class="flex flex-col md:flex-row items-center justify-between gap-4">
+          <p class="text-sm text-white/60 lang-fr">
+            &copy; 2024 Ana Belén Guinea Salinas. Tous droits réservés.
+          </p>
+          <p class="text-sm text-white/60 lang-en">
+            &copy; 2024 Ana Belén Guinea Salinas. All rights reserved.
+          </p>
+          <div class="flex items-center gap-6 text-sm text-white/60">
+            <a href="#" class="hover:text-white transition-colors lang-fr">Politique de confidentialité</a>
+            <a href="#" class="hover:text-white transition-colors lang-en">Privacy Policy</a>
+            <span class="flex items-center gap-1">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+              </svg>
+              <span class="lang-fr-inline">Conforme nLPD</span>
+              <span class="lang-en-inline">nFADP Compliant</span>
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- JavaScript for Language Toggle and Mobile Menu -->
+  <script>
+    function toggleLanguage() {
+      const html = document.documentElement;
+      const langLabel = document.getElementById('lang-label');
+      if (html.lang === 'fr') {
+        html.lang = 'en';
+        langLabel.textContent = 'FR';
+      } else {
+        html.lang = 'fr';
+        langLabel.textContent = 'EN';
+      }
+    }
+
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobile-menu');
+      const menuIcon = document.getElementById('menu-icon');
+      const closeIcon = document.getElementById('close-icon');
+      menu.classList.toggle('hidden');
+      menuIcon.classList.toggle('hidden');
+      closeIcon.classList.toggle('hidden');
+    }
+
+    function closeMobileMenu() {
+      const menu = document.getElementById('mobile-menu');
+      const menuIcon = document.getElementById('menu-icon');
+      const closeIcon = document.getElementById('close-icon');
+      menu.classList.add('hidden');
+      menuIcon.classList.remove('hidden');
+      closeIcon.classList.add('hidden');
+    }
+  </script>
+
+</body>
+</html>
